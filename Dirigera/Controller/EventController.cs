@@ -87,6 +87,12 @@ public class EventController : SubService<DirigeraController>
                 {
                     break;
                 }
+                catch (JsonException e)
+                {
+                    // This loop runs as async void: an exception that escapes it ends the process.
+                    // One message the models cannot read must not stop the others.
+                    Console.WriteLine($"Could not read Dirigera event: {e.Message}");
+                }
                 
             }
         }, cancellationToken).Start();

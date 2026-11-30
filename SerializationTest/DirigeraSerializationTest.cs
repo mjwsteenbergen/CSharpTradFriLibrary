@@ -157,4 +157,28 @@ public class DirigeraSerializationTest
         Assert.That(attributes.WaterLeakDetected, Is.True);
         Assert.That(attributes.BatteryPercentage, Is.EqualTo(40));
     }
+
+    [Test]
+    public void AnEnvironmentSensorWithFractionalReadingsIsRead()
+    {
+        var devices = Device<List<DirigeraDevice>>("""
+            [{ "id": "env-1", "deviceType": "environmentSensor", "attributes": { "customName": "Living room", "currentTemperature": 20.139999389648438, "currentRH": 48, "currentPM25": 3, "vocIndex": 101 } }]
+            """);
+
+        var sensor = (EnvironmentSensor)devices[0];
+        Assert.That(sensor.Attributes.CurrentTemperature, Is.EqualTo(20.139999389648438));
+        Assert.That(sensor.Attributes.CurrentRH, Is.EqualTo(48));
+    }
+
+    [Test]
+    public void AnEnvironmentEventWithFractionalReadingsIsRead()
+    {
+        var e = (DirigeraStateChangedEvent)Event("""
+            { "id": "evt-3", "type": "deviceStateChanged", "data": { "id": "env-1", "deviceType": "environmentSensor", "attributes": { "currentTemperature": 20.139999389648438 } } }
+            """);
+
+        var attributes = (EnvironmentSensorEventAttributes)e.Data.Attributes;
+        Assert.That(attributes.CurrentTemperature, Is.EqualTo(20.139999389648438));
+        Assert.That(attributes.CurrentRH, Is.Null);
+    }
 }

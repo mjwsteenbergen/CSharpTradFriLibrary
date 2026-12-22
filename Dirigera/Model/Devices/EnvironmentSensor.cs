@@ -38,47 +38,47 @@ public partial class Room
 public class EnvironmentSensorAttributes : Attributes
 {
     [JsonProperty("currentTemperature")]
-    public int CurrentTemperature { get; set; }
+    public double CurrentTemperature { get; set; }
 
     [JsonProperty("currentRH")]
-    public int CurrentRH { get; set; }
+    public double CurrentRH { get; set; }
 
     [JsonProperty("currentPM25")]
-    public int CurrentPM25 { get; set; }
+    public double CurrentPM25 { get; set; }
 
     [JsonProperty("maxMeasuredPM25")]
-    public int MaxMeasuredPM25 { get; set; }
+    public double MaxMeasuredPM25 { get; set; }
 
     [JsonProperty("minMeasuredPM25")]
-    public int MinMeasuredPM25 { get; set; }
+    public double MinMeasuredPM25 { get; set; }
 
     [JsonProperty("vocIndex")]
-    public int VocIndex { get; set; }
+    public double VocIndex { get; set; }
 
     [JsonProperty("currentCO2")]
-    public int? CurrentCO2 { get; set; }
+    public double? CurrentCO2 { get; set; }
 }
 
 public class EnvironmentSensorEventAttributes : EventAttributes
 {
     [JsonProperty("currentTemperature")]
-    public int? CurrentTemperature { get; set; }
+    public double? CurrentTemperature { get; set; }
 
     [JsonProperty("currentRH")]
-    public int? CurrentRH { get; set; }
+    public double? CurrentRH { get; set; }
 
     [JsonProperty("currentPM25")]
-    public int? CurrentPM25 { get; set; }
+    public double? CurrentPM25 { get; set; }
 
     [JsonProperty("maxMeasuredPM25")]
-    public int? MaxMeasuredPM25 { get; set; }
+    public double? MaxMeasuredPM25 { get; set; }
 
     [JsonProperty("minMeasuredPM25")]
-    public int? MinMeasuredPM25 { get; set; }
+    public double? MinMeasuredPM25 { get; set; }
 
     [JsonProperty("vocIndex")]
-    public int? VocIndex { get; set; }
+    public double? VocIndex { get; set; }
 
     [JsonProperty("currentCO2")]
-    public int? CurrentCO2 { get; set; }
+    public double? CurrentCO2 { get; set; }
 }

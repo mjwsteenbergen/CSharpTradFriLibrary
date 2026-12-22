@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 
 namespace Tomidix.NetStandard.Dirigera.Devices;
 
@@ -11,13 +11,13 @@ namespace Tomidix.NetStandard.Dirigera.Devices;
 /// </summary>
 public class ElectricalSensor : DirigeraDevice
 {
-    [JsonPropertyName("relationId")]
+    [JsonProperty("relationId")]
     public string RelationId { get; set; }
 
-    [JsonPropertyName("attributes")]
+    [JsonProperty("attributes")]
     public ElectricalSensorAttributes Attributes { get; set; }
 
-    [JsonPropertyName("room")]
+    [JsonProperty("room")]
     public Room Room { get; set; }
     public override string GetName() => Attributes.CustomName;
 
@@ -29,25 +29,25 @@ public class ElectricalSensor : DirigeraDevice
 
 public class ElectricalSensorAttributes : Attributes
 {
-    [JsonPropertyName("currentActivePower")]
+    [JsonProperty("currentActivePower")]
     public double CurrentActivePower { get; set; }
 
-    [JsonPropertyName("currentAmps")]
+    [JsonProperty("currentAmps")]
     public double CurrentAmps { get; set; }
 
-    [JsonPropertyName("currentVoltage")]
+    [JsonProperty("currentVoltage")]
     public double CurrentVoltage { get; set; }
 
-    [JsonPropertyName("totalEnergyConsumed")]
+    [JsonProperty("totalEnergyConsumed")]
     public double TotalEnergyConsumed { get; set; }
 
-    [JsonPropertyName("totalEnergyConsumedLastUpdated")]
+    [JsonProperty("totalEnergyConsumedLastUpdated")]
     public DateTime TotalEnergyConsumedLastUpdated { get; set; }
 
-    [JsonPropertyName("energyConsumedAtLastReset")]
+    [JsonProperty("energyConsumedAtLastReset")]
     public double EnergyConsumedAtLastReset { get; set; }
 
-    [JsonPropertyName("timeOfLastEnergyReset")]
+    [JsonProperty("timeOfLastEnergyReset")]
     public DateTime TimeOfLastEnergyReset { get; set; }
 }
 

@@ -22,7 +22,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ApiLibs\ApiLibs.JSON\ApiLibs.JSON.csproj" />
+    <ProjectReference Include="..\ApiLibs\ApiLibs\ApiLibs.csproj" />
     <PackageReference Include="Com.AugustCellars.CoAP" Version="1.9.0" />
   </ItemGroup>
 

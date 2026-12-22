@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using Tomidix.NetStandard.Tradfri.Extensions;
@@ -37,118 +37,118 @@ namespace Tomidix.NetStandard.Tradfri.Models
 
     public class TradfriDevice
     {
-        [JsonPropertyName("15009")]
+        [JsonProperty("15009")]
         public List<RootSwitch> RootSwitch { get; set; }
 
-        [JsonPropertyName("3")]
+        [JsonProperty("3")]
         public DeviceInfo Info { get; set; }
 
         //0 - remote, 2 - light
-        [JsonPropertyName("5750")]
+        [JsonProperty("5750")]
         public DeviceType DeviceType { get; set; }
 
-        [JsonPropertyName("9001")]
+        [JsonProperty("9001")]
         public string Name { get; set; }
 
-        [JsonPropertyName("9002")]
+        [JsonProperty("9002")]
         [JsonConverter(typeof(MicrosecondEpochConverter))]
         public DateTime CreatedAt { get; set; }
 
-        [JsonPropertyName("9003")]
+        [JsonProperty("9003")]
         public long ID { get; set; }
 
-        [JsonPropertyName("9019")]
+        [JsonProperty("9019")]
         public long ReachableState { get; set; }
 
-        [JsonPropertyName("9020")]
+        [JsonProperty("9020")]
         [JsonConverter(typeof(MicrosecondEpochConverter))]
         public DateTime LastSeen { get; set; }
 
-        [JsonPropertyName("9054")]
+        [JsonProperty("9054")]
         public long OtaUpdateState { get; set; }
 
-        [JsonPropertyName("3311")]
+        [JsonProperty("3311")]
         public List<LightControl> LightControl { get; set; }
 
-        [JsonPropertyName("3312")]
+        [JsonProperty("3312")]
         public List<Control> Control { get; set; }
 
-        [JsonPropertyName("15015")]
+        [JsonProperty("15015")]
         public List<Blind> Blind { get; set; }
     }
 
     public class DeviceInfo
     {
-        [JsonPropertyName("0")]
+        [JsonProperty("0")]
         public string Manufacturer { get; set; }
 
-        [JsonPropertyName("1")]
+        [JsonProperty("1")]
         public string DeviceType { get; set; }
 
-        [JsonPropertyName("2")]
+        [JsonProperty("2")]
         public string Serial { get; set; }
 
-        [JsonPropertyName("3")]
+        [JsonProperty("3")]
         public string FirmwareVersion { get; set; }
 
-        [JsonPropertyName("6")]
+        [JsonProperty("6")]
         public PowerSource PowerSource { get; set; }
 
-        [JsonPropertyName("9")]
+        [JsonProperty("9")]
         public long Battery { get; set; }
     }
 
     public class RootSwitch
     {
-        [JsonPropertyName("9003")]
+        [JsonProperty("9003")]
         public long RootSwitchID { get; set; }
     }
 
     public class Control
     {
-        [JsonPropertyName("5850")]
+        [JsonProperty("5850")]
         public Bool? State { get; set; }
 
-        [JsonPropertyName("5851")]
+        [JsonProperty("5851")]
         public long Dimmer { get; set; }
 
-        [JsonPropertyName("9003")]
+        [JsonProperty("9003")]
         public long ID { get; set; }
     }
 
     public class LightControl : Control
     {
-        [JsonPropertyName("5706")]
+        [JsonProperty("5706")]
         public string ColorHex { get; set; }
 
-        [JsonPropertyName("5707")]
+        [JsonProperty("5707")]
         public long ColorHue { get; set; }
 
-        [JsonPropertyName("5708")]
+        [JsonProperty("5708")]
         public long ColorSaturation { get; set; }
 
-        [JsonPropertyName("5709")]
+        [JsonProperty("5709")]
         public long ColorX { get; set; }
 
-        [JsonPropertyName("5710")]
+        [JsonProperty("5710")]
         public long ColorY { get; set; }
 
-        [JsonPropertyName("5711")]
+        [JsonProperty("5711")]
         public long Mireds { get; set; }
     }
 
     public class Blind
     {
-        [JsonPropertyName("9003")]
+        [JsonProperty("9003")]
         public long ID { get; set; }
 
-        [JsonPropertyName("5536")]
+        [JsonProperty("5536")]
         public long Position { get; set; }
     }
 
     public class DeviceList
     {
-        [JsonPropertyName("9003")]
+        [JsonProperty("9003")]
         public List<long> DevicesIds { get; set; }
     }
 }

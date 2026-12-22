@@ -1,7 +1,7 @@
 ﻿
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 using Spectre.Console;
-using Martijn.Extensions.JSON.Memory;
+using Martijn.Extensions.Memory;
 using System.Net;
 using Tomidix.NetStandard.Dirigera.Controller;
 using Tomidix.NetStandard.Dirigera.Devices;
@@ -10,13 +10,13 @@ namespace TradfriTerminalUI
 {
     public class UserData
     {
-        [JsonPropertyName("ip")]
+        [JsonProperty("ip")]
         public string? IPAddress { get; set; }
 
-        [JsonPropertyName("access_token")]
+        [JsonProperty("access_token")]
         public string? AccessToken { get; set; }
 
-        [JsonPropertyName("hub_name")]
+        [JsonProperty("hub_name")]
         public string? HubName { get; set; }
     }
 

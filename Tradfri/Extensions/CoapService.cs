@@ -1,25 +1,18 @@
 using System;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-using ApiLibs.JSON;
+using ApiLibs;
 using Com.AugustCellars.CoAP;
 using Com.AugustCellars.CoAP.DTLS;
+using Newtonsoft.Json;
 
 namespace Tomidix.NetStandard.Tradfri.Extensions
 {
     public class CoapImplementation : ICallImplementation
     {
-        // The gateway leaves out what it does not set, so request bodies leave out nulls too.
-        private static readonly JsonSerializerOptions BodyOptions = new JsonSerializerOptions
-        {
-            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
-        };
-
         internal CoapClient _coapClient;
 
 
-        public override async Task<RequestResponse> ExecuteRequest(Service service2, ApiLibs.JSON.Request request)
+        public override async Task<RequestResponse> ExecuteRequest(Service service2, ApiLibs.Request request)
         {
             var coapRequest = new Com.AugustCellars.CoAP.Request(ConvertToMethod(request.Method))
             {
@@ -76,7 +69,10 @@ namespace Tomidix.NetStandard.Tradfri.Extensions
             return content switch
             {
                 string text => text,
-                var randomObject => JsonSerializer.Serialize(randomObject, randomObject.GetType(), BodyOptions)
+                var randomObject => JsonConvert.SerializeObject(randomObject, new JsonSerializerSettings()
+                {
+                    NullValueHandling = NullValueHandling.Ignore
+                })
             };
         }
 
@@ -118,7 +114,7 @@ namespace Tomidix.NetStandard.Tradfri.Extensions
         }
     }
 
-    public class WatchRequest : ApiLibs.JSON.Request
+    public class WatchRequest : ApiLibs.Request
     {
         public WatchRequest(string endPoint) : base(endPoint)
         {

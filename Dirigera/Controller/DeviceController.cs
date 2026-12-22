@@ -1,8 +1,8 @@
-using ApiLibs.JSON.General;
+using ApiLibs.General;
 using Tomidix.NetStandard.Dirigera.Devices;
-using System.Text.Json.Serialization;
-using ApiLibs.JSON;
-using Martijn.Extensions.JSON.Linq;
+using Newtonsoft.Json;
+using ApiLibs;
+using Martijn.Extensions.Linq;
 
 namespace Tomidix.NetStandard.Dirigera.Controller;
 
@@ -113,11 +113,11 @@ public class PostingAttributes<T> : PostingAttributes where T : EventAttributes
         Attributes = properties;
     }
 
-    [JsonPropertyName("attributes")]
+    [JsonProperty("attributes")]
     public T Attributes { get; set; }
 
 
-    [JsonPropertyName("transitionTime")]
+    [JsonProperty("transitionTime")]
     public int? TransitionTime { get; set; }
 }
 

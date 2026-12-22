@@ -1,13 +1,13 @@
-﻿using System.Text.Json.Serialization;
+﻿using Newtonsoft.Json;
 
 namespace Tomidix.NetStandard.Tradfri.Models
 {
     public class TradfriAuth
     {
-        [JsonPropertyName("9091")]
+        [JsonProperty("9091")]
         public string PSK { get; set; }
 
-        [JsonPropertyName("9029")]
+        [JsonProperty("9029")]
         public string FirmwareVersion { get; set; }
     }
 }

@@ -1,10 +1,10 @@
 using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Text;
-using ApiLibs.JSON;
-using ApiLibs.JSON.General;
-using ApiLibs.JSON.GitHub;
-using System.Text.Json.Serialization;
+using ApiLibs;
+using ApiLibs.General;
+using ApiLibs.GitHub;
+using Newtonsoft.Json;
 
 namespace Tomidix.NetStandard.Dirigera.Controller;
 
@@ -21,25 +21,25 @@ public class UserController : SubService<DirigeraController>
 
 public class User
 {
-    [JsonPropertyName("uid")]
+    [JsonProperty("uid")]
     public required string UID { get; set; }
 
-    [JsonPropertyName("name")]
+    [JsonProperty("name")]
     public required string Name { get; set; }
 
-    [JsonPropertyName("audience")]
+    [JsonProperty("audience")]
     public required string Audience { get; set; }
 
-    [JsonPropertyName("email")]
+    [JsonProperty("email")]
     public required string Email { get; set; }
 
-    // [JsonPropertyName("createdTimestamp")]
+    // [JsonProperty("createdTimestamp")]
     // public string CreatedTimestamp { get; set; }
 
-    [JsonPropertyName("verifiedUid")]
+    [JsonProperty("verifiedUid")]
     public required string VerifiedUid { get; set; }
 
-    [JsonPropertyName("role")]
+    [JsonProperty("role")]
     public required string Role { get; set; }
 
 }

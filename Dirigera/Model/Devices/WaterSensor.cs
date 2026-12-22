@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Tomidix.NetStandard.Dirigera.Devices;
 
@@ -8,10 +9,10 @@ namespace Tomidix.NetStandard.Dirigera.Devices;
 
 public class WaterSensor : DirigeraDevice
 {
-    [JsonPropertyName("attributes")]
+    [JsonProperty("attributes")]
     public WaterSensorAttributes Attributes { get; set; }
 
-    [JsonPropertyName("room")]
+    [JsonProperty("room")]
     public Room Room { get; set; }
     public override string GetName() => Attributes.CustomName;
 
@@ -24,18 +25,18 @@ public class WaterSensor : DirigeraDevice
 
 public class WaterSensorAttributes : Attributes
 {
-    [JsonPropertyName("waterLeakDetected")]
+    [JsonProperty("waterLeakDetected")]
     public bool WaterLeakDetected { get; set; }
 
-    [JsonPropertyName("batteryPercentage")]
+    [JsonProperty("batteryPercentage")]
     public int BatteryPercentage { get; set; }
 }
 
 public class WaterSensorEventAttributes : EventAttributes
 {
-    [JsonPropertyName("waterLeakDetected")]
+    [JsonProperty("waterLeakDetected")]
     public bool? WaterLeakDetected { get; set; }
 
-    [JsonPropertyName("batteryPercentage")]
+    [JsonProperty("batteryPercentage")]
     public int? BatteryPercentage { get; set; }
 }

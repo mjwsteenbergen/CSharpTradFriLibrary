@@ -1,9 +1,9 @@
 using System.Net;
-using ApiLibs.JSON;
+using ApiLibs;
 
 namespace SerializationTest;
 
-/// <summary>Answers every request with a fixed body, so responses go through ApiLibs.JSON's MakeRequest as in the real controllers.</summary>
+/// <summary>Answers every request with a fixed body, so responses go through ApiLibs' MakeRequest as in the real controllers.</summary>
 public class FakeService : Service
 {
     private sealed class Canned : ICallImplementation

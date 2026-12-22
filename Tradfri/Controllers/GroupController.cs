@@ -1,5 +1,5 @@
-﻿using ApiLibs.JSON;
-using ApiLibs.JSON.General;
+﻿using ApiLibs;
+using ApiLibs.General;
 using System;
 using System.Net;
 using System.Threading.Tasks;

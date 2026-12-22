@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Tomidix.NetStandard.Dirigera.Devices;
 
@@ -8,10 +9,10 @@ namespace Tomidix.NetStandard.Dirigera.Devices;
 
 public class Outlet : DirigeraDevice
 {
-    [JsonPropertyName("attributes")]
+    [JsonProperty("attributes")]
     public OutletAttributes Attributes { get; set; }
 
-    [JsonPropertyName("room")]
+    [JsonProperty("room")]
     public Room Room { get; set; }
     public override string GetName() => Attributes.CustomName;
 
@@ -29,84 +30,84 @@ public class Outlet : DirigeraDevice
 
 public class OutletAttributes : Attributes
 {
-    [JsonPropertyName("isOn")]
+    [JsonProperty("isOn")]
     public bool IsOn { get; set; }
 
-    [JsonPropertyName("startupOnOff")]
+    [JsonProperty("startupOnOff")]
     public string StartupOnOff { get; set; }
 
-    [JsonPropertyName("lightLevel")]
+    [JsonProperty("lightLevel")]
     public long LightLevel { get; set; }
 
-    [JsonPropertyName("startUpCurrentLevel")]
+    [JsonProperty("startUpCurrentLevel")]
     public long StartUpCurrentLevel { get; set; }
 
-    [JsonPropertyName("currentVoltage")]
+    [JsonProperty("currentVoltage")]
     public long CurrentVoltage { get; set; }
 
-    [JsonPropertyName("currentAmps")]
+    [JsonProperty("currentAmps")]
     public long CurrentAmps { get; set; }
 
-    [JsonPropertyName("currentActivePower")]
+    [JsonProperty("currentActivePower")]
     public long CurrentActivePower { get; set; }
 
-    [JsonPropertyName("totalEnergyConsumed")]
+    [JsonProperty("totalEnergyConsumed")]
     public long TotalEnergyConsumed { get; set; }
 
-    [JsonPropertyName("totalEnergyConsumedLastUpdated")]
+    [JsonProperty("totalEnergyConsumedLastUpdated")]
     public DateTime TotalEnergyConsumedLastUpdated { get; set; }
 
-    [JsonPropertyName("energyConsumedAtLastReset")]
+    [JsonProperty("energyConsumedAtLastReset")]
     public long EnergyConsumedAtLastReset { get; set; }
 
-    [JsonPropertyName("timeOfLastEnergyReset")]
+    [JsonProperty("timeOfLastEnergyReset")]
     public DateTime TimeOfLastEnergyReset { get; set; }
 
-    [JsonPropertyName("childLock")]
+    [JsonProperty("childLock")]
     public bool ChildLock { get; set; }
 
-    [JsonPropertyName("statusLight")]
+    [JsonProperty("statusLight")]
     public bool StatusLight { get; set; }
 }
 
 public class OutletEventAttributes : EventAttributes
 {
-    [JsonPropertyName("isOn")]
+    [JsonProperty("isOn")]
     public bool? IsOn { get; set; }
 
-    [JsonPropertyName("startupOnOff")]
+    [JsonProperty("startupOnOff")]
     public string? StartupOnOff { get; set; }
 
-    [JsonPropertyName("lightLevel")]
+    [JsonProperty("lightLevel")]
     public long? LightLevel { get; set; }
 
-    [JsonPropertyName("startUpCurrentLevel")]
+    [JsonProperty("startUpCurrentLevel")]
     public long? StartUpCurrentLevel { get; set; }
 
-    [JsonPropertyName("currentVoltage")]
+    [JsonProperty("currentVoltage")]
     public double? CurrentVoltage { get; set; }
 
-    [JsonPropertyName("currentAmps")]
+    [JsonProperty("currentAmps")]
     public double? CurrentAmps { get; set; }
 
-    [JsonPropertyName("currentActivePower")]
+    [JsonProperty("currentActivePower")]
     public double? CurrentActivePower { get; set; }
 
-    [JsonPropertyName("totalEnergyConsumed")]
+    [JsonProperty("totalEnergyConsumed")]
     public double? TotalEnergyConsumed { get; set; }
 
-    [JsonPropertyName("totalEnergyConsumedLastUpdated")]
+    [JsonProperty("totalEnergyConsumedLastUpdated")]
     public DateTime? TotalEnergyConsumedLastUpdated { get; set; }
 
-    [JsonPropertyName("energyConsumedAtLastReset")]
+    [JsonProperty("energyConsumedAtLastReset")]
     public double? EnergyConsumedAtLastReset { get; set; }
 
-    [JsonPropertyName("timeOfLastEnergyReset")]
+    [JsonProperty("timeOfLastEnergyReset")]
     public DateTime? TimeOfLastEnergyReset { get; set; }
 
-    [JsonPropertyName("childLock")]
+    [JsonProperty("childLock")]
     public bool? ChildLock { get; set; }
 
-    [JsonPropertyName("statusLight")]
+    [JsonProperty("statusLight")]
     public bool? StatusLight { get; set; }
 }

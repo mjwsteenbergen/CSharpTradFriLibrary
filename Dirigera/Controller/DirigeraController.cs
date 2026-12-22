@@ -1,8 +1,8 @@
 ﻿using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Text;
-using ApiLibs.JSON;
-using System.Text.Json.Serialization;
+using ApiLibs;
+using Newtonsoft.Json;
 using RestSharp;
 
 namespace Tomidix.NetStandard.Dirigera.Controller;
@@ -92,12 +92,12 @@ public class DirigeraController : RestSharpService
 
 public class Authorize
 {
-    [JsonPropertyName("code")]
+    [JsonProperty("code")]
     public required string Code { get; set; }
 }
 
 public class TokenObject
 {
-    [JsonPropertyName("access_token")]
+    [JsonProperty("access_token")]
     public required string AccessToken { get; set; }
 }

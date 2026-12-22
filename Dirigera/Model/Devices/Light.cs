@@ -1,31 +1,42 @@
-using System.Text.Json;
 using System.Diagnostics.CodeAnalysis;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Tomidix.NetStandard.Dirigera.Devices;
 
-/// <summary>
-/// Reads a light's attributes as <see cref="TemperatureLightAttributes"/> when the light reports a
-/// <c>colorMode</c>. Applied to <see cref="Light.Attributes"/> rather than to the type, so reading
-/// the chosen type does not come back here.
-/// </summary>
 public class LightAttributeConverter : JsonConverter<LightAttributes>
+
 {
-    public override LightAttributes? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override LightAttributes ReadJson(JsonReader reader, Type objectType, [AllowNull] LightAttributes existingValue, bool hasExistingValue, JsonSerializer serializer)
     {
-        using var document = JsonDocument.ParseValue(ref reader);
-        var json = document.RootElement;
+        JToken jToken = JToken.ReadFrom(reader);
 
-        Type type = json.ValueKind == JsonValueKind.Object && json.TryGetProperty("colorMode", out _)
-            ? typeof(TemperatureLightAttributes)
-            : typeof(LightAttributes);
+        LightAttributes getLightAttribute()
+        {
+            try
+            {
+                if (jToken.Type is not JTokenType.None and not JTokenType.Null && jToken is JObject jObject)
+                {
+                    if (jObject.Property("colorMode") != null)
+                    {
+                        return new TemperatureLightAttributes();
+                    }
+                }
+            }
+            catch { }
+            return new LightAttributes();
+        };
 
-        return (LightAttributes?)json.Deserialize(type, options);
+        LightAttributes result = getLightAttribute();
+        serializer.Populate(jToken.CreateReader(), result);
+        return result;
     }
 
-    public override void Write(Utf8JsonWriter writer, LightAttributes value, JsonSerializerOptions options)
+    public override bool CanWrite => false;
+
+    public override void WriteJson(JsonWriter writer, [AllowNull] LightAttributes value, JsonSerializer serializer)
     {
-        JsonSerializer.Serialize(writer, value, value.GetType(), options);
+        throw new NotImplementedException();
     }
 }
 
@@ -33,11 +44,10 @@ public class LightAttributeConverter : JsonConverter<LightAttributes>
 
 public class Light : DirigeraDevice
 {
-    [JsonPropertyName("attributes")]
-    [JsonConverter(typeof(LightAttributeConverter))]
+    [JsonProperty("attributes")]
     public LightAttributes Attributes { get; set; }
 
-    [JsonPropertyName("room")]
+    [JsonProperty("room")]
     public Room Room { get; set; }
     public override string GetName() => Attributes.CustomName;
 
@@ -63,66 +73,67 @@ public class Light : DirigeraDevice
     }
 }
 
+[JsonConverter(typeof(LightAttributeConverter))]
 public class LightAttributes : Attributes
 {
 
-    [JsonPropertyName("isOn")]
+    [JsonProperty("isOn")]
     public bool IsOn { get; set; }
 
-    [JsonPropertyName("startupOnOff")]
+    [JsonProperty("startupOnOff")]
     public string StartupOnOff { get; set; }
 
-    [JsonPropertyName("lightLevel")]
+    [JsonProperty("lightLevel")]
     public long LightLevel { get; set; }
 
-    [JsonPropertyName("startUpCurrentLevel")]
+    [JsonProperty("startUpCurrentLevel")]
     public long StartUpCurrentLevel { get; set; }
 }
 
 public class TemperatureLightAttributes : LightAttributes
 {
-    [JsonPropertyName("colorMode")]
+    [JsonProperty("colorMode")]
     public string ColorMode { get; set; }
 
-    [JsonPropertyName("startupTemperature")]
+    [JsonProperty("startupTemperature")]
     public long StartupTemperature { get; set; }
 
-    [JsonPropertyName("colorTemperature")]
+    [JsonProperty("colorTemperature")]
     public long ColorTemperature { get; set; }
 
-    [JsonPropertyName("colorTemperatureMax")]
+    [JsonProperty("colorTemperatureMax")]
     public long ColorTemperatureMax { get; set; }
 
-    [JsonPropertyName("colorTemperatureMin")]
+    [JsonProperty("colorTemperatureMin")]
     public long ColorTemperatureMin { get; set; }
 }
 
 public class LightEventAttributes : EventAttributes
 {
-    [JsonPropertyName("isOn")]
+    [JsonProperty("isOn")]
     public bool? IsOn { get; set; }
 
-    [JsonPropertyName("startupOnOff")]
+    [JsonProperty("startupOnOff")]
     public string? StartupOnOff { get; set; }
 
-    [JsonPropertyName("lightLevel")]
+    [JsonProperty("lightLevel")]
     public long? LightLevel { get; set; }
 
-    [JsonPropertyName("startUpCurrentLevel")]
+    [JsonProperty("startUpCurrentLevel")]
     public long? StartUpCurrentLevel { get; set; }
 
-    [JsonPropertyName("colorMode")]
+    [JsonProperty("colorMode")]
     public string? ColorMode { get; set; }
 
-    [JsonPropertyName("startupTemperature")]
+    [JsonProperty("startupTemperature")]
     public long? StartupTemperature { get; set; }
 
-    [JsonPropertyName("colorTemperature")]
+    [JsonProperty("colorTemperature")]
     public long? ColorTemperature { get; set; }
 
-    [JsonPropertyName("colorTemperatureMax")]
+    [JsonProperty("colorTemperatureMax")]
     public long? ColorTemperatureMax { get; set; }
 
-    [JsonPropertyName("colorTemperatureMin")]
+    [JsonProperty("colorTemperatureMin")]
     public long? ColorTemperatureMin { get; set; }
 }

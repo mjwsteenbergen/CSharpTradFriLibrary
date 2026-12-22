@@ -1,9 +1,9 @@
-﻿using ApiLibs.JSON;
-using ApiLibs.JSON.General;
+﻿using ApiLibs;
+using ApiLibs.General;
 using Com.AugustCellars.CoAP;
 using Com.AugustCellars.CoAP.DTLS;
 using Com.AugustCellars.COSE;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 using PeterO.Cbor;
 using System;
 using System.Collections.Generic;

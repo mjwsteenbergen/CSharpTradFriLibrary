@@ -1,20 +1,20 @@
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 
 namespace Tomidix.NetStandard.Dirigera.Devices;
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
 public class Gateway : DirigeraDevice
 {
-    [JsonPropertyName("relationId")]
+    [JsonProperty("relationId")]
     public string RelationId { get; set; }
 
-    [JsonPropertyName("deviceSet")]
+    [JsonProperty("deviceSet")]
     public object[] DeviceSet { get; set; }
 
-    [JsonPropertyName("remoteLinks")]
+    [JsonProperty("remoteLinks")]
     public object[] RemoteLinks { get; set; }
 
-    [JsonPropertyName("attributes")]
+    [JsonProperty("attributes")]
     public GatewayAttributes Attributes { get; set; }
 
     public override string GetName() => Attributes.CustomName;
@@ -27,55 +27,55 @@ public class Gateway : DirigeraDevice
 
 public partial class GatewayAttributes : Attributes
 {
-    [JsonPropertyName("backendConnected")]
+    [JsonProperty("backendConnected")]
     public bool BackendConnected { get; set; }
 
-    [JsonPropertyName("backendConnectionPersistent")]
+    [JsonProperty("backendConnectionPersistent")]
     public bool BackendConnectionPersistent { get; set; }
 
-    [JsonPropertyName("backendOnboardingComplete")]
+    [JsonProperty("backendOnboardingComplete")]
     public bool BackendOnboardingComplete { get; set; }
 
-    [JsonPropertyName("backendRegion")]
+    [JsonProperty("backendRegion")]
     public string BackendRegion { get; set; }
 
-    [JsonPropertyName("backendCountryCode")]
+    [JsonProperty("backendCountryCode")]
     public string BackendCountryCode { get; set; }
 
-    [JsonPropertyName("userConsents")]
+    [JsonProperty("userConsents")]
     public UserConsent[] UserConsents { get; set; }
 
-    [JsonPropertyName("logLevel")]
+    [JsonProperty("logLevel")]
     public long LogLevel { get; set; }
 
-    [JsonPropertyName("coredump")]
+    [JsonProperty("coredump")]
     public bool Coredump { get; set; }
 
-    [JsonPropertyName("timezone")]
+    [JsonProperty("timezone")]
     public string Timezone { get; set; }
 
-    [JsonPropertyName("nextSunSet")]
+    [JsonProperty("nextSunSet")]
     public object NextSunSet { get; set; }
 
-    [JsonPropertyName("nextSunRise")]
+    [JsonProperty("nextSunRise")]
     public object NextSunRise { get; set; }
 
-    [JsonPropertyName("homestate")]
+    [JsonProperty("homestate")]
     public string Homestate { get; set; }
 
-    [JsonPropertyName("countryCode")]
+    [JsonProperty("countryCode")]
     public string CountryCode { get; set; }
 
-    [JsonPropertyName("isOn")]
+    [JsonProperty("isOn")]
     public bool IsOn { get; set; }
 }
 
 public partial class UserConsent
 {
-    [JsonPropertyName("name")]
+    [JsonProperty("name")]
     public string Name { get; set; }
 
-    [JsonPropertyName("value")]
+    [JsonProperty("value")]
     public string Value { get; set; }
 }
 

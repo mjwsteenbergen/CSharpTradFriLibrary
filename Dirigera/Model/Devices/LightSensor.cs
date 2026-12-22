@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 
 namespace Tomidix.NetStandard.Dirigera.Devices;
 
@@ -6,10 +6,10 @@ namespace Tomidix.NetStandard.Dirigera.Devices;
 
 public class LightSensor : DirigeraDevice
 {
-    [JsonPropertyName("attributes")]
+    [JsonProperty("attributes")]
     public LightSensorAttributes Attributes { get; set; }
 
-    [JsonPropertyName("room")]
+    [JsonProperty("room")]
     public Room Room { get; set; }
 
     public override string GetName() => Attributes.CustomName;
@@ -23,12 +23,12 @@ public class LightSensor : DirigeraDevice
 
 public class LightSensorAttributes : Attributes
 {
-    [JsonPropertyName("illuminance")]
+    [JsonProperty("illuminance")]
     public long Illuminance { get; set; }
 }
 
 public class LightSensorEventAttributes : EventAttributes
 {
-    [JsonPropertyName("illuminance")]
+    [JsonProperty("illuminance")]
     public long? Illuminance { get; set; }
 }

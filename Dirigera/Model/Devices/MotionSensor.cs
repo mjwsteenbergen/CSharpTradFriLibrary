@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 
 namespace Tomidix.NetStandard.Dirigera.Devices;
 
@@ -6,10 +6,10 @@ namespace Tomidix.NetStandard.Dirigera.Devices;
 
 public class MotionSensor : DirigeraDevice
 {
-    [JsonPropertyName("attributes")]
+    [JsonProperty("attributes")]
     public MotionSensorAttributes Attributes { get; set; }
 
-    [JsonPropertyName("room")]
+    [JsonProperty("room")]
     public Room Room { get; set; }
 
     public Task SetMotionDetectedDelay(int delay)
@@ -28,75 +28,75 @@ public class MotionSensor : DirigeraDevice
 
 public class MotionSensorAttributes : Attributes
 {
-    [JsonPropertyName("batteryPercentage")]
+    [JsonProperty("batteryPercentage")]
     public long BatteryPercentage { get; set; }
 
-    [JsonPropertyName("isOn")]
+    [JsonProperty("isOn")]
     public bool IsOn { get; set; }
 
-    [JsonPropertyName("isDetected")]
+    [JsonProperty("isDetected")]
     public bool IsDetected { get; set; }
 
-    [JsonPropertyName("motionDetectedDelay")]
+    [JsonProperty("motionDetectedDelay")]
     public long MotionDetectedDelay { get; set; }
 
-    [JsonPropertyName("sensorConfig")]
+    [JsonProperty("sensorConfig")]
     public SensorConfig SensorConfig { get; set; }
 
-    [JsonPropertyName("circadianPresets")]
+    [JsonProperty("circadianPresets")]
     public object[] CircadianPresets { get; set; }
 
-    [JsonPropertyName("lightLevel")]
+    [JsonProperty("lightLevel")]
     public int? LightLevel { get; set; }
 }
 
 public partial class SensorConfig
 {
-    [JsonPropertyName("scheduleOn")]
+    [JsonProperty("scheduleOn")]
     public bool ScheduleOn { get; set; }
 
-    [JsonPropertyName("onDuration")]
+    [JsonProperty("onDuration")]
     public long OnDuration { get; set; }
 
-    [JsonPropertyName("schedule")]
+    [JsonProperty("schedule")]
     public Schedule Schedule { get; set; }
 }
 
 public partial class Schedule
 {
-    [JsonPropertyName("onCondition")]
+    [JsonProperty("onCondition")]
     public Condition OnCondition { get; set; }
 
-    [JsonPropertyName("offCondition")]
+    [JsonProperty("offCondition")]
     public Condition OffCondition { get; set; }
 }
 
 public partial class Condition
 {
-    [JsonPropertyName("time")]
+    [JsonProperty("time")]
     public string Time { get; set; }
 }
 
 public class MotionSensorEventAttributes : EventAttributes
 {
-    [JsonPropertyName("batteryPercentage")]
+    [JsonProperty("batteryPercentage")]
     public long? BatteryPercentage { get; set; }
 
-    [JsonPropertyName("isOn")]
+    [JsonProperty("isOn")]
     public bool? IsOn { get; set; }
 
-    [JsonPropertyName("isDetected")]
+    [JsonProperty("isDetected")]
     public bool? IsDetected { get; set; }
 
-    [JsonPropertyName("motionDetectedDelay")]
+    [JsonProperty("motionDetectedDelay")]
     public long? MotionDetectedDelay { get; set; }
 
-    [JsonPropertyName("sensorConfig")]
+    [JsonProperty("sensorConfig")]
     public SensorConfig? SensorConfig { get; set; }
 
-    [JsonPropertyName("circadianPresets")]
+    [JsonProperty("circadianPresets")]
     public object[]? CircadianPresets { get; set; }
 
-    [JsonPropertyName("lightLevel")]
+    [JsonProperty("lightLevel")]
     public int? LightLevel { get; set; }
 }

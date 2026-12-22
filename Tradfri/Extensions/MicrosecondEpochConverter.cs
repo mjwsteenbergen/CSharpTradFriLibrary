@@ -1,31 +1,28 @@
-﻿using System;
-using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using System;
 
 namespace Tomidix.NetStandard.Tradfri.Extensions
 {
-    public class MicrosecondEpochConverter : JsonConverter<DateTime>
+    public class MicrosecondEpochConverter : DateTimeConverterBase
     {
         private static readonly DateTime _epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
-        // A JSON null becomes DateTime.MinValue rather than an error.
-        public override bool HandleNull => true;
-
-        public override void Write(Utf8JsonWriter writer, DateTime value, JsonSerializerOptions options)
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
         {
-            writer.WriteRawValue((value - _epoch).TotalMilliseconds + "000", skipInputValidation: true);
+            writer.WriteRawValue(((DateTime)value - _epoch).TotalMilliseconds + "000");
         }
 
-        public override DateTime Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
-            if (reader.TokenType == JsonTokenType.Null)
+            if (reader.Value == null)
                 return DateTime.MinValue;
-
-            long value = reader.GetInt64();
-            if (CheckNumberOfDigits(value) == 16)
-                return _epoch.AddMilliseconds(value / 1000);
-            return _epoch.AddMilliseconds(value * 1000);
+            else if (CheckNumberOfDigits((long)reader.Value) == 16)
+                return _epoch.AddMilliseconds((long)reader.Value / 1000);
+            return _epoch.AddMilliseconds((long)reader.Value * 1000);
         }
+
+
 
         private static int CheckNumberOfDigits(long n)
         {

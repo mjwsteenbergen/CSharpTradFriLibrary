@@ -1,7 +1,6 @@
-﻿using ApiLibs.JSON;
-using ApiLibs.JSON.General;
-using System.Text.Json.Serialization;
-using Tomidix.NetStandard.Tradfri.Extensions;
+﻿using ApiLibs;
+using ApiLibs.General;
+using Newtonsoft.Json;
 using Org.BouncyCastle.Asn1.Cms;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -173,12 +172,12 @@ namespace Tomidix.NetStandard.Tradfri.Controllers
     }
     internal class AddDeviceRequest
     {
-        [JsonPropertyName("9061")]
+        [JsonProperty("9061")]
         public int CommissioningMode { get; set; }
     }
     internal class AddDeviceGroupRequest : AddDeviceRequest
     {
-        [JsonPropertyName("9064")]
+        [JsonProperty("9064")]
         public long CommissioningGroupID { get; set; }
     }
 }

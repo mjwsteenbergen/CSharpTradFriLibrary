@@ -1,44 +1,53 @@
-using System.Text.Json;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
-using ApiLibs.JSON.General;
-using System.Text.Json.Serialization;
+using ApiLibs.General;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Tomidix.NetStandard.Dirigera.Controller;
 
 namespace Tomidix.NetStandard.Dirigera.Devices;
 
-/// <summary>Reads a device as the subclass its <c>deviceType</c> names.</summary>
 public class DeviceConverter : JsonConverter<DirigeraDevice>
+
 {
-    public override DirigeraDevice? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override DirigeraDevice ReadJson(JsonReader reader, Type objectType, [AllowNull] DirigeraDevice existingValue, bool hasExistingValue, JsonSerializer serializer)
     {
-        using var document = JsonDocument.ParseValue(ref reader);
-        var json = document.RootElement;
+        JToken jObject = JToken.ReadFrom(reader);
 
-        string? deviceType = json.ValueKind == JsonValueKind.Object && json.TryGetProperty("deviceType", out var value) && value.ValueKind == JsonValueKind.String
-            ? value.GetString()
-            : null;
+        string type = "";
 
-        Type type = deviceType switch
+        try
         {
-            "environmentSensor" => typeof(EnvironmentSensor),
-            "gateway" => typeof(Gateway),
-            "light" => typeof(Light),
-            "motionSensor" => typeof(MotionSensor),
-            "lightSensor" => typeof(LightSensor),
-            "outlet" => typeof(Outlet),
-            "waterSensor" => typeof(WaterSensor),
-            "electricalSensor" => typeof(ElectricalSensor),
-            _ => throw new JsonException($"Unknown deviceType '{deviceType}': {json.GetRawText()}")
+            if (jObject.Type is not JTokenType.None and not JTokenType.Null)
+            {
+                type = jObject["deviceType"]?.ToObject<string>() ?? "";
+            }
+        }
+        catch { }
+
+        DirigeraDevice result = type switch
+        {
+            "environmentSensor" => new EnvironmentSensor(),
+            "gateway" => new Gateway(),
+            "light" => new Light(),
+            "motionSensor" => new MotionSensor(),
+            "lightSensor" => new LightSensor(),
+            "outlet" => new Outlet(),
+            "waterSensor" => new WaterSensor(),
+            "electricalSensor" => new ElectricalSensor(),
+            _ => throw new ArgumentOutOfRangeException("Cannot convert type " + type + "\n" + jObject.ToString())
         };
 
-        // The subclasses have no converter of their own, so this reads them member by member.
-        return (DirigeraDevice?)json.Deserialize(type, options);
+
+        serializer.Populate(jObject.CreateReader(), result);
+        return result;
     }
 
-    public override void Write(Utf8JsonWriter writer, DirigeraDevice value, JsonSerializerOptions options)
+    public override bool CanWrite => false;
+
+    public override void WriteJson(JsonWriter writer, [AllowNull] DirigeraDevice value, JsonSerializer serializer)
     {
-        JsonSerializer.Serialize(writer, value, value.GetType(), options);
+        throw new NotImplementedException();
     }
 }
 
@@ -48,22 +57,22 @@ public class DeviceConverter : JsonConverter<DirigeraDevice>
 [JsonConverter(typeof(DeviceConverter))]
 public abstract class DirigeraDevice : ObjectSearcher<DirigeraController>
 {
-    [JsonPropertyName("id")]
+    [JsonProperty("id")]
     public string Id { get; set; }
 
-    [JsonPropertyName("type")]
+    [JsonProperty("type")]
     public string Type { get; set; }
 
-    [JsonPropertyName("deviceType")]
+    [JsonProperty("deviceType")]
     public string DeviceType { get; set; }
 
-    [JsonPropertyName("createdAt")]
+    [JsonProperty("createdAt")]
     public string CreatedAt { get; set; }
 
-    [JsonPropertyName("isReachable")]
+    [JsonProperty("isReachable")]
     public bool IsReachable { get; set; }
 
-    [JsonPropertyName("lastSeen")]
+    [JsonProperty("lastSeen")]
     public string LastSeen { get; set; }
 
     public abstract string GetName();
@@ -71,123 +80,123 @@ public abstract class DirigeraDevice : ObjectSearcher<DirigeraController>
 
 public class EventDirigeraDevice
 {
-    [JsonPropertyName("id")]
+    [JsonProperty("id")]
     public string Id { get; set; }
 
-    [JsonPropertyName("type")]
+    [JsonProperty("type")]
     public string Type { get; set; }
 
-    [JsonPropertyName("deviceType")]
+    [JsonProperty("deviceType")]
     public string DeviceType { get; set; }
 
-    [JsonPropertyName("createdAt")]
+    [JsonProperty("createdAt")]
     public string CreatedAt { get; set; }
 
-    [JsonPropertyName("isReachable")]
+    [JsonProperty("isReachable")]
     public bool IsReachable { get; set; }
 
-    [JsonPropertyName("lastSeen")]
+    [JsonProperty("lastSeen")]
     public string LastSeen { get; set; }
 }
 
 public partial class Attributes
 {
-    [JsonPropertyName("customName")]
+    [JsonProperty("customName")]
     public string CustomName { get; set; }
 
-    [JsonPropertyName("model")]
+    [JsonProperty("model")]
     public string Model { get; set; }
 
-    [JsonPropertyName("manufacturer")]
+    [JsonProperty("manufacturer")]
     public string Manufacturer { get; set; }
 
-    [JsonPropertyName("firmwareVersion")]
+    [JsonProperty("firmwareVersion")]
     public string FirmwareVersion { get; set; }
 
-    [JsonPropertyName("hardwareVersion")]
+    [JsonProperty("hardwareVersion")]
     public string HardwareVersion { get; set; }
 
-    [JsonPropertyName("serialNumber")]
+    [JsonProperty("serialNumber")]
     public string SerialNumber { get; set; }
 
-    [JsonPropertyName("productCode")]
+    [JsonProperty("productCode")]
     public string ProductCode { get; set; }
 
-    [JsonPropertyName("identifyPeriod")]
+    [JsonProperty("identifyPeriod")]
     public long IdentifyPeriod { get; set; }
 
-    [JsonPropertyName("identifyStarted")]
+    [JsonProperty("identifyStarted")]
     public DateTimeOffset IdentifyStarted { get; set; }
 
-    [JsonPropertyName("permittingJoin")]
+    [JsonProperty("permittingJoin")]
     public bool PermittingJoin { get; set; }
 
-    [JsonPropertyName("otaPolicy")]
+    [JsonProperty("otaPolicy")]
     public string OtaPolicy { get; set; }
 
-    [JsonPropertyName("otaProgress")]
+    [JsonProperty("otaProgress")]
     public long OtaProgress { get; set; }
 
-    [JsonPropertyName("otaScheduleEnd")]
+    [JsonProperty("otaScheduleEnd")]
     public string OtaScheduleEnd { get; set; }
 
-    [JsonPropertyName("otaScheduleStart")]
+    [JsonProperty("otaScheduleStart")]
     public string OtaScheduleStart { get; set; }
 
-    [JsonPropertyName("otaState")]
+    [JsonProperty("otaState")]
     public string OtaState { get; set; }
 
-    [JsonPropertyName("otaStatus")]
+    [JsonProperty("otaStatus")]
     public string OtaStatus { get; set; }
 }
 
 public abstract class EventAttributes
 {
-    [JsonPropertyName("customName")]
+    [JsonProperty("customName")]
     public string? CustomName { get; set; }
 
-    [JsonPropertyName("model")]
+    [JsonProperty("model")]
     public string? Model { get; set; }
 
-    [JsonPropertyName("manufacturer")]
+    [JsonProperty("manufacturer")]
     public string? Manufacturer { get; set; }
 
-    [JsonPropertyName("firmwareVersion")]
+    [JsonProperty("firmwareVersion")]
     public string? FirmwareVersion { get; set; }
 
-    [JsonPropertyName("hardwareVersion")]
+    [JsonProperty("hardwareVersion")]
     public string? HardwareVersion { get; set; }
 
-    [JsonPropertyName("serialNumber")]
+    [JsonProperty("serialNumber")]
     public string? SerialNumber { get; set; }
 
-    [JsonPropertyName("productCode")]
+    [JsonProperty("productCode")]
     public string? ProductCode { get; set; }
 
-    [JsonPropertyName("identifyPeriod")]
+    [JsonProperty("identifyPeriod")]
     public long? IdentifyPeriod { get; set; }
 
-    [JsonPropertyName("identifyStarted")]
+    [JsonProperty("identifyStarted")]
     public DateTimeOffset? IdentifyStarted { get; set; }
 
-    [JsonPropertyName("permittingJoin")]
+    [JsonProperty("permittingJoin")]
     public bool? PermittingJoin { get; set; }
 
-    [JsonPropertyName("otaPolicy")]
+    [JsonProperty("otaPolicy")]
     public string? OtaPolicy { get; set; }
 
-    [JsonPropertyName("otaProgress")]
+    [JsonProperty("otaProgress")]
     public long? OtaProgress { get; set; }
 
-    [JsonPropertyName("otaScheduleEnd")]
+    [JsonProperty("otaScheduleEnd")]
     public string? OtaScheduleEnd { get; set; }
 
-    [JsonPropertyName("otaScheduleStart")]
+    [JsonProperty("otaScheduleStart")]
     public string? OtaScheduleStart { get; set; }
 
-    [JsonPropertyName("otaState")]
+    [JsonProperty("otaState")]
     public string? OtaState { get; set; }
 
-    [JsonPropertyName("otaStatus")]
+    [JsonProperty("otaStatus")]
     public string? OtaStatus { get; set; }
 }

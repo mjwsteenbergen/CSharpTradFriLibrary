@@ -1,8 +1,7 @@
-﻿using System.Text.Json;
-using ApiLibs.JSON.General;
-using ApiLibs.JSON;
+﻿using ApiLibs.General;
+using ApiLibs;
 using Com.AugustCellars.CoAP;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 using System;
 using System.Net;
 using System.Threading.Tasks;
@@ -362,7 +361,7 @@ namespace Tomidix.NetStandard.Tradfri.Controllers
             {
                 if (!string.IsNullOrWhiteSpace(response?.PayloadString))
                 {
-                    device = JsonSerializer.Deserialize<TradfriDevice>(response.PayloadString);
+                    device = JsonConvert.DeserializeObject<TradfriDevice>(response.PayloadString);
                     callback.Invoke(device, cancel);
                 }
             };
@@ -376,94 +375,94 @@ namespace Tomidix.NetStandard.Tradfri.Controllers
     }
     internal class RenameRequest
     {
-        [JsonPropertyName("9001")]
+        [JsonProperty("9001")]
         public string Name { get; set; }
     }
 
     internal class SwitchStateLightRequest
     {
-        [JsonPropertyName("3311")]
+        [JsonProperty("3311")]
         public SwitchStateLightRequestOption[] Options { get; set; }
     }
 
     internal class SwitchStateLightXYRequest
     {
-        [JsonPropertyName("3311")]
+        [JsonProperty("3311")]
         public SwitchStateLightXYRequestOption[] Options { get; set; }
     }
 
     internal class SwitchStateLightHSRequest
     {
-        [JsonPropertyName("3311")]
+        [JsonProperty("3311")]
         public SwitchStateLightHSRequestOption[] Options { get; set; }
     }
 
     internal class SwitchStateOutletRequest
     {
-        [JsonPropertyName("3312")]
+        [JsonProperty("3312")]
         public SwitchStateLightRequestOption[] Options { get; set; }
     }
 
     internal class SwitchStateBlindRequest
     {
-        [JsonPropertyName("15015")]
+        [JsonProperty("15015")]
         public SwitchStateBlindRequestOption[] Options { get; set; }
     }
 
     internal class SwitchStateRequestOption
     {
-        [JsonPropertyName("5850")]
+        [JsonProperty("5850")]
         public int? IsOn { get; set; }
     }
 
     internal class SwitchStateLightRequestOption : SwitchStateRequestOption
     {
-        [JsonPropertyName("5851")] //TradfriConstAttr.LightDimmer
+        [JsonProperty("5851")] //TradfriConstAttr.LightDimmer
         public int? LightIntensity { get; set; }
 
-        [JsonPropertyName("5706")]
+        [JsonProperty("5706")]
         public string Color { get; set; }
 
-        [JsonPropertyName("5712")]
+        [JsonProperty("5712")]
         public int? TransitionTime { get; set; }
 
-        [JsonPropertyName("9039")] //TradfriConstAttr.Mood
+        [JsonProperty("9039")] //TradfriConstAttr.Mood
         public long? Mood { get; set; }
     }
 
     internal class SwitchStateLightXYRequestOption : SwitchStateRequestOption
     {
-        [JsonPropertyName("5851")] //TradfriConstAttr.LightDimmer
+        [JsonProperty("5851")] //TradfriConstAttr.LightDimmer
         public int? LightIntensity { get; set; }
 
-        [JsonPropertyName("5709")]
+        [JsonProperty("5709")]
         public int ColorX { get; set; }
 
-        [JsonPropertyName("5710")]
+        [JsonProperty("5710")]
         public int ColorY { get; set; }
 
-        [JsonPropertyName("5712")]
+        [JsonProperty("5712")]
         public int? TransitionTime { get; set; }
     }
 
     internal class SwitchStateLightHSRequestOption : SwitchStateRequestOption
     {
-        [JsonPropertyName("5851")] //TradfriConstAttr.LightDimmer
+        [JsonProperty("5851")] //TradfriConstAttr.LightDimmer
         public int? LightIntensity { get; set; }
 
-        [JsonPropertyName("5707")]
+        [JsonProperty("5707")]
         public int ColorHue { get; set; }
 
-        [JsonPropertyName("5708")]
+        [JsonProperty("5708")]
         public int ColorSaturation { get; set; }
 
-        [JsonPropertyName("5712")]
+        [JsonProperty("5712")]
         public int? TransitionTime { get; set; }
     }
 
     internal class SwitchStateBlindRequestOption
     {
-        [JsonPropertyName("5536")]
+        [JsonProperty("5536")]
         public int? Position { get; set; }
     }
 }
